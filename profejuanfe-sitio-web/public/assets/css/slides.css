@@ -1,0 +1,749 @@
+.deck-body {
+  --bg: var(--blueprint-deep);
+  --surface: var(--blueprint);
+  --surface-2: var(--blueprint-deep);
+  --text: var(--line);
+  --text-muted: var(--line-muted);
+  --accent-2: var(--amber);
+  --border: var(--line-dim);
+
+  overflow: hidden;
+  height: 100vh;
+}
+
+.deck {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* Barra superior (breadcrumb tipo plano) */
+.deck-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
+}
+
+.deck-topbar .home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 6px 4px;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+
+.deck-topbar .home-link:hover {
+  color: var(--accent);
+}
+
+.deck-nav-group {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.deck-nav-arrow {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), opacity var(--transition), background-color var(--transition);
+}
+
+.deck-nav-arrow:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.deck-nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.deck-picker {
+  position: relative;
+  flex-shrink: 0;
+  width: 350px;
+}
+
+.deck-picker-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 6px 10px;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.deck-picker-btn:hover,
+.deck-picker-btn.open {
+  border-color: var(--accent);
+  background-color: var(--surface);
+}
+
+.deck-picker-label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-picker-chevron {
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform var(--transition);
+}
+
+.deck-picker-btn.open .deck-picker-chevron {
+  transform: rotate(180deg);
+}
+
+.deck-picker-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 300px;
+  max-width: min(420px, 90vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  z-index: 50;
+  display: none;
+}
+
+.deck-picker-menu.open {
+  display: block;
+}
+
+.deck-picker-menu li + li {
+  margin-top: 2px;
+}
+
+.deck-picker-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 9px 10px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.deck-picker-menu button:hover {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.deck-picker-menu button.current {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.deck-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.deck-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.8rem;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+  font-family: var(--font-body);
+}
+
+.deck-btn:hover {
+  border-color: var(--text);
+}
+
+.deck-btn.active {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.deck-btn.download {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--blueprint-deep);
+  font-weight: 600;
+}
+
+.deck-btn.download:hover {
+  background: var(--line);
+  border-color: var(--line);
+  color: var(--blueprint-deep);
+}
+
+/* Barra de progreso: franja delgada bajo la topbar */
+.progress-track {
+  height: 2px;
+  background: var(--border);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width var(--transition);
+}
+
+/* Escenario: hoja de plano con grid de fondo */
+.deck-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: linear-gradient(rgba(191, 220, 239, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(191, 220, 239, 0.06) 1px, transparent 1px), var(--bg);
+  background-size: 36px 36px, 36px 36px;
+}
+
+/* Marco de la diapositiva: hoja 16:9 centrada y proporcional.
+   El ancho/alto exacto lo calcula slides.js (sizeFrame) e inyecta como
+   estilo inline, para evitar los bordes de `aspect-ratio` + `max-height`
+   en posicionamiento absoluto. */
+.slide {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: rgba(191, 220, 239, 0.02);
+  opacity: 0;
+  transform: translateX(24px);
+  pointer-events: none;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.slide.prev {
+  transform: translateX(-24px);
+}
+
+/* Marcas de registro en las esquinas del marco */
+.slide::before,
+.slide::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat center / 100% 1px,
+    linear-gradient(var(--accent), var(--accent)) no-repeat center / 1px 100%;
+  opacity: 0.7;
+}
+
+.slide::before {
+  top: -10px;
+  left: -10px;
+}
+
+.slide::after {
+  bottom: -10px;
+  right: -10px;
+}
+
+.slide-content {
+  width: 100%;
+  height: 100%;
+  max-width: 980px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(20px, 4%, 44px) clamp(24px, 5.5%, 60px);
+}
+
+.slide-kicker {
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+
+.slide-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.slide-content h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  margin: 0 0 16px;
+  color: var(--text);
+}
+
+.slide-content h3 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin: 18px 0 8px;
+}
+
+.slide-content p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+
+.slide-content ul,
+.slide-content ol {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  padding-left: 1.3em;
+  margin: 0 0 14px;
+}
+
+.slide-content li {
+  margin-bottom: 7px;
+}
+
+.slide-content strong {
+  color: var(--text);
+}
+
+.slide-content em {
+  color: var(--text-muted);
+}
+
+.slide-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+  font-size: 1.02rem;
+}
+
+.slide-content th,
+.slide-content td {
+  text-align: left;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+}
+
+.slide-content th {
+  background: var(--surface-2);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.slide-content tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.slide-content code {
+  font-family: var(--font-mono);
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+.slide-content pre {
+  background: var(--blueprint-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  overflow-x: auto;
+  margin: 0 0 14px;
+}
+
+.slide-content pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.slide-content blockquote {
+  margin: 0 0 14px;
+  padding: 10px 16px;
+  border-left: 3px solid var(--accent-2);
+  background: rgba(226, 166, 59, 0.15);
+  color: var(--text-muted);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Tipos de slide */
+.slide.type-portada .slide-content {
+  text-align: center;
+}
+
+.portada-icon {
+  width: 400px;
+  height: 400px;
+  margin-bottom: 18px;
+}
+
+.slide-split {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 48px);
+  margin-top: 18px;
+}
+
+.slide-split-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.app-screenshot {
+  display: block;
+  flex: 0 0 auto;
+  width: 400px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(191, 220, 239, 0.18);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.slide.type-impacto .slide-content {
+  text-align: center;
+}
+
+/* Collage de íconos de lenguaje (logos de marca, color original) */
+.lang-collage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 80px;
+}
+
+.lang-chip {
+  width: 128px;
+  height: 128px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  transform: rotate(var(--r, 0deg));
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.lang-chip:hover {
+  transform: rotate(0deg) scale(1.12);
+  border-color: var(--accent);
+}
+
+.slide.type-impacto h1 {
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.slide-eyebrow {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-top: 4px;
+}
+
+.slide-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition);
+}
+
+.slide-content a:hover {
+  color: var(--text);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-2);
+  color: var(--accent-2);
+  margin-bottom: 8px;
+}
+
+.slide .slide-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Anotaciones tipo plano en las esquinas del marco (fijas, no por slide).
+   Tamaño sincronizado con `.slide` vía slides.js (sizeFrame). */
+.frame-tags {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.frame-tag {
+  position: absolute;
+  bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.frame-tag.uni {
+  left: 16px;
+}
+
+.frame-tag.sheet {
+  right: 16px;
+}
+
+@media (max-width: 720px) {
+  .deck-nav-group {
+    display: none;
+  }
+
+  .deck-btn span.label {
+    display: none;
+  }
+
+  .frame-tag {
+    display: none;
+  }
+}
+
+/* Barra inferior de navegación */
+.deck-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.nav-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slide-counter {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-width: 90px;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.slide-counter strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Exportación a PDF: un slide por página, tamaño 16:9 (sin marco/plano) */
+@media print {
+  .deck-topbar,
+  .progress-track,
+  .deck-bottombar,
+  .frame-tags {
+    display: none !important;
+  }
+
+  html,
+  body,
+  .deck-body,
+  .deck,
+  .deck-stage {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .deck-stage {
+    background: var(--bg) !important;
+  }
+
+  .slide {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    border: none !important;
+    background: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    min-height: 100vh;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .slide::before,
+  .slide::after {
+    display: none !important;
+  }
+
+  .slide:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .slide-content {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .slide-content table {
+    font-size: 0.72rem;
+    margin: 6px 0 8px;
+  }
+
+  .slide-content th,
+  .slide-content td {
+    padding: 4px 8px;
+  }
+
+  .slide-content h1 {
+    font-size: 1.7rem !important;
+    margin: 0 0 10px;
+  }
+
+  .slide-content h2 {
+    font-size: 1.3rem !important;
+    margin: 0 0 10px;
+  }
+
+  .slide-kicker {
+    font-size: 0.75rem;
+    margin: 0 0 8px;
+  }
+
+  .slide-content p {
+    font-size: 0.92rem;
+    margin: 0 0 8px;
+  }
+
+  .slide-content ul,
+  .slide-content ol {
+    font-size: 0.9rem;
+    margin: 0 0 8px;
+  }
+
+  .slide-content li {
+    margin-bottom: 3px;
+  }
+
+  .slide-content pre code {
+    font-size: 0.78rem;
+  }
+
+  .slide-content .slide-eyebrow {
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  .portada-icon {
+    width: 200px !important;
+    height: 200px !important;
+    margin-bottom: 10px;
+  }
+
+  .app-screenshot {
+    width: 220px !important;
+  }
+
+  .lang-collage {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .lang-chip {
+    width: 80px;
+    height: 80px;
+    padding: 8px;
+  }
+
+  .deck-watermark {
+    position: fixed !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+}
