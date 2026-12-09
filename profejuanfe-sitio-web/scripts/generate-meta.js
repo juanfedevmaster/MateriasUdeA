@@ -9,7 +9,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const PROJECT_ROOT = join(__dirname, '..')
@@ -163,7 +163,12 @@ async function main() {
   written.forEach((f) => console.log(`  ${f}`))
 }
 
-main().catch((err) => {
-  console.error('[generate-meta] Error:', err)
-  process.exit(1)
-})
+const invokedDirectly =
+  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+
+if (invokedDirectly) {
+  main().catch((err) => {
+    console.error('[generate-meta] Error:', err)
+    process.exit(1)
+  })
+}
