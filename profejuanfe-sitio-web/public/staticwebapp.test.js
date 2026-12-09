@@ -40,12 +40,21 @@ describe('public/staticwebapp.config.json', () => {
     expect(config.navigationFallback.exclude.length).toBeGreaterThan(0)
   })
 
-  it('navigationFallback.exclude incluye el patrón de presentaciones', () => {
-    expect(config.navigationFallback.exclude).toContain('/*/presentaciones/*')
+  // Azure SWA permite máximo un '*' por ruta, así que se lista por curso.
+  const CURSOS = [
+    'tecnicas-de-programacion',
+    'calidad-de-software',
+    'arquitectura-de-software',
+    'diseno-y-analisis-2',
+    'freetech-community',
+  ]
+
+  it.each(CURSOS)('navigationFallback.exclude incluye presentaciones de %s', (curso) => {
+    expect(config.navigationFallback.exclude).toContain(`/${curso}/presentaciones/*`)
   })
 
-  it('navigationFallback.exclude incluye el patrón de pdfs', () => {
-    expect(config.navigationFallback.exclude).toContain('/*/pdfs/*')
+  it.each(CURSOS)('navigationFallback.exclude incluye pdfs de %s', (curso) => {
+    expect(config.navigationFallback.exclude).toContain(`/${curso}/pdfs/*`)
   })
 
   it('navigationFallback.exclude incluye /assets/*', () => {

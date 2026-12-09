@@ -5,8 +5,16 @@
   "navigationFallback": {
     "rewrite": "/index.html",
     "exclude": [
-      "/*/presentaciones/*",
-      "/*/pdfs/*",
+      "/tecnicas-de-programacion/presentaciones/*",
+      "/calidad-de-software/presentaciones/*",
+      "/arquitectura-de-software/presentaciones/*",
+      "/diseno-y-analisis-2/presentaciones/*",
+      "/freetech-community/presentaciones/*",
+      "/tecnicas-de-programacion/pdfs/*",
+      "/calidad-de-software/pdfs/*",
+      "/arquitectura-de-software/pdfs/*",
+      "/diseno-y-analisis-2/pdfs/*",
+      "/freetech-community/pdfs/*",
       "/assets/*",
       "/freetech-community/guia-basica-java/*",
       "/*.css",
