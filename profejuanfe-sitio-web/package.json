@@ -5,9 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/sync-topics.js",
     "build": "vite build",
+    "prebuild": "node scripts/sync-topics.js",
+    "postbuild": "node scripts/generate-meta.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "copy-static": "node scripts/copy-static.js"
   },
   "dependencies": {
     "react": "^19.3.1",

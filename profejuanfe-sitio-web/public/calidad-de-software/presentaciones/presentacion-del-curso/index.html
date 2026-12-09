@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación del curso — Calidad de Software</title>
+  <meta name="description" content="Evaluación, calendario y políticas del semestre del curso Calidad de Software." />
+  <link rel="canonical" href="https://profejuanfe.dev/calidad-de-software/presentaciones/presentacion-del-curso/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="profejuanfe.dev" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content="Presentación del curso — Calidad de Software" />
+  <meta property="og:description" content="Evaluación, calendario y políticas del semestre del curso Calidad de Software." />
+  <meta property="og:url" content="https://profejuanfe.dev/calidad-de-software/presentaciones/presentacion-del-curso/" />
+  <meta property="og:image" content="https://profejuanfe.dev/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Juan Felipe Quintana Gómez — profejuanfe.dev" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Presentación del curso — Calidad de Software" />
+  <meta name="twitter:description" content="Evaluación, calendario y políticas del semestre del curso Calidad de Software." />
+  <meta name="twitter:image" content="https://profejuanfe.dev/assets/img/og-image.png" />
+  <link rel="stylesheet" href="../../../assets/css/variables.css" />
+  <link rel="stylesheet" href="../../../assets/css/slides.css" />
+</head>
+<body class="deck-body">
+  <div class="deck">
+    <div class="deck-topbar">
+      <a class="home-link" href="../../../index.html" title="Ir al inicio">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        Inicio
+      </a>
+      <a class="home-link" href="../../index.html">&larr; Curso</a>
+      <div class="deck-nav-group">
+        <button class="deck-nav-arrow" id="deck-prev-btn" title="Presentación anterior" disabled>&lsaquo;</button>
+        <div class="deck-picker">
+          <button class="deck-picker-btn" id="deck-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="deck-picker-label" id="deck-picker-label">Cargando…</span>
+            <svg class="deck-picker-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="deck-picker-menu" id="deck-picker-menu" role="listbox"></ul>
+        </div>
+        <button class="deck-nav-arrow" id="deck-next-btn" title="Presentación siguiente" disabled>&rsaquo;</button>
+      </div>
+      <div class="deck-actions">
+        <button class="deck-btn share-btn" id="share-btn" title="Compartir">
+          <svg width="13" height="13" viewBox="0 0 448 512" fill="currentColor"><path d="M246.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-128 128c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 109.3 192 320c0 17.7 14.3 32 32 32s32-14.3 32-32l0-210.7 73.4 73.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-128-128zM64 352c0-17.7-14.3-32-32-32S0 334.3 0 352l0 64c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 64c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-64z"/></svg>
+          <span class="label">Compartir</span>
+        </button>
+        <button class="deck-btn" id="fullscreen-btn" title="Pantalla completa (F)">
+          <span class="label">Pantalla completa</span>
+        </button>
+        <a class="deck-btn download" href="../../pdfs/presentacion-del-curso.pdf" download>
+          <span class="label">Descargar PDF</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="deck-stage" id="deck-stage" data-sheet="2554703">
+
+      <section class="slide type-portada" id="s01">
+        <div class="slide-content">
+          <p class="slide-kicker">Portada</p>
+          <h1>Calidad de Software</h1>
+          <h2>Presentación del curso</h2>
+          <p class="slide-eyebrow">Universidad de Antioquia · Ingeniería de Sistemas · 2554703</p>
+          <img class="portada-icon" src="img/award.svg" alt="Calidad de software" style="display:block;width:300px;height:300px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-encuadre" id="s02">
+        <div class="slide-content">
+          <p class="slide-kicker">Datos generales</p>
+          <h1>Ficha del curso</h1>
+          <table>
+            <tbody>
+              <tr><th>Créditos</th><td>3</td></tr>
+              <tr><th>Modalidad</th><td>Virtual</td></tr>
+              <tr><th>Duración</th><td>16 semanas</td></tr>
+              <tr><th>Metodología</th><td>Cátedra + aula invertida</td></tr>
+              <tr><th>Bloque semanal</th><td>4 horas (2 h cátedra + 2 h taller autónomo)</td></tr>
+            </tbody>
+          </table>
+          <img class="portada-icon" src="img/id-card.svg" alt="Ficha del curso" style="display:block;width:300px;height:300px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-encuadre" id="s03">
+        <div class="slide-content">
+          <p class="slide-kicker">Encuadre</p>
+          <h1>Cómo funciona el bloque de 4 horas</h1>
+          <table>
+            <thead>
+              <tr><th>Momento</th><th>Duración</th><th>Qué ocurre</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Defensa del entregable anterior</td><td>10 min</td><td>Dos o tres equipos al azar explican su entrega de la semana previa.</td></tr>
+              <tr><td>Cátedra</td><td>1 h 50 min</td><td>Orientación conceptual. Asume lectura previa hecha.</td></tr>
+              <tr><td>Taller en salas de Zoom</td><td>2 h consecutivas</td><td>Trabajo en grupo en salas asignadas por el docente.</td></tr>
+              <tr><td>Entrega</td><td>—</td><td>Se sube <strong>dentro de las dos horas</strong>, no después.</td></tr>
+            </tbody>
+          </table>
+          <img class="portada-icon" src="img/zoom.svg" alt="Zoom" style="display:block;width:200px;height:200px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-concepto" id="s04">
+        <div class="slide-content">
+          <p class="slide-kicker">Encuadre</p>
+          <h1>Qué asegura cada control</h1>
+          <table>
+            <thead>
+              <tr><th>Control</th><th>Qué resuelve</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sesión de Zoom con salas asignadas</td><td>Asistencia verificable, sin colusión entre equipos</td></tr>
+              <tr><td>Ventana de 2 horas consecutivas</td><td>Acota el esfuerzo al tiempo declarado</td></tr>
+              <tr><td>Insumo diferenciado por equipo</td><td>Las entregas no son intercambiables entre grupos</td></tr>
+              <tr><td><strong>Defensa aleatoria de 10 min</strong></td><td><strong>Autoría real: quien no trabajó no sostiene el entregable</strong></td></tr>
+            </tbody>
+          </table>
+          <p><strong>Con ocho equipos y rotación, cada uno defiende unas dos veces por semestre.</strong></p>
+          <img class="portada-icon" src="img/shield-halved.svg" alt="Controles" style="display:block;width:200px;height:200px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-encuadre" id="s05">
+        <div class="slide-content">
+          <p class="slide-kicker">Evaluación</p>
+          <h1>Cómo se califica</h1>
+          <table>
+            <thead>
+              <tr><th>Rubro</th><th>Peso</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Seguimiento semanal (15 entregas, se descartan las 2 más bajas)</td><td>20 %</td></tr>
+              <tr><td>Trabajo 1 — Análisis de riesgo y técnicas de diseño de casos</td><td>25 %</td></tr>
+              <tr><td>Trabajo 2 — Informe ejecutivo de calidad</td><td>25 %</td></tr>
+              <tr><td>Fábrica-Escuela (3 entregables)</td><td>30 %</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Dos circuitos separados:</strong> el seguimiento semanal se practica sobre sistemas públicos neutros; los dos trabajos del 25 % aplican esas mismas técnicas al proyecto de Fábrica-Escuela.</p>
+          <img class="portada-icon" src="img/scale-balanced.svg" alt="Evaluación" style="display:block;width:200px;height:200px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-concepto" id="s05b">
+        <div class="slide-content">
+          <p class="slide-kicker">Fábrica-Escuela — 30 %</p>
+          <h1>Entregables por Sprint</h1>
+
+          <h2>Sprint 1 <span style="font-weight:normal;font-size:0.75em">(sem. 5)</span></h2>
+          <ul>
+            <li>Plan de aseguramiento de calidad; plan de pruebas</li>
+            <li>Casos de prueba y Gherkin para las HU priorizadas</li>
+            <li>Pruebas unitarias con AAA; análisis de cobertura</li>
+          </ul>
+
+          <h2>Sprint 2 <span style="font-weight:normal;font-size:0.75em">(sem. 11)</span></h2>
+          <ul>
+            <li>Gherkin y casos positivos/excepcionales; ejecución y gestión de defectos</li>
+            <li>Sonar y Quality Gate activos</li>
+            <li>Pruebas unitarias con AAA; análisis de cobertura, complejidad y deuda</li>
+          </ul>
+
+          <h2>Sprint 3 <span style="font-weight:normal;font-size:0.75em">(sem. 14)</span></h2>
+          <ul>
+            <li>Automatización de criterios de aceptación y ejecución E2E sobre el objeto de prueba</li>
+          </ul>
+
+          <h2>Quality Gates — Calidad Interna</h2>
+          <ul>
+            <li><strong>Sprint 1:</strong> cobertura de pruebas unitarias ≥ 65 % (nota 4), ≥ 50 % (nota 3), ≥ 40 % (nota 2), ≥ 30 % (nota 1)</li>
+            <li><strong>Sprint 2 y 3:</strong> los 5 gates — cobertura ≥ 65 %, deuda técnica ≤ 2 días, complejidad ciclomática &lt; 50, hallazgos Minor o mejor, 0 vulnerabilidades críticas. Para nota 4 se deben cumplir todos; nota 3: 4 de 5.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide type-concepto" id="s06">
+        <div class="slide-content">
+          <p class="slide-kicker">Política de grupos</p>
+          <h1>Cómo se conforman los equipos</h1>
+          <table>
+            <thead>
+              <tr><th>Semanas</th><th>Conformación</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 – 5</td><td>Aleatorios, sorteo al inicio de cada unidad</td></tr>
+              <tr><td>6 – 16</td><td>Equipos fijos de Fábrica-Escuela</td></tr>
+            </tbody>
+          </table>
+          <p>Las salas de Zoom las genera el docente, no se autoconforman — para los grupos aleatorios y para los equipos de Fábrica por igual.</p>
+          <img class="portada-icon" src="img/users.svg" alt="Equipos" style="display:block;width:300px;height:300px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-concepto" id="s07">
+        <div class="slide-content">
+          <p class="slide-kicker">Trabajo en equipo</p>
+          <h1>Autorreporte de contribución</h1>
+          <p><strong>No hay reparto de roles asignado.</strong> Cada equipo se organiza como pueda, y al entregar cada integrante declara — <strong>en privado y por separado</strong> — quiénes trabajaron y quiénes no.</p>
+          <p>El envío es individual, no consensuado dentro del documento del equipo: así la discrepancia entre reportes del mismo equipo se vuelve la señal para revisar.</p>
+          <img class="portada-icon" src="img/user-secret.svg" alt="Reporte privado" style="display:block;width:200px;height:200px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-encuadre" id="s08">
+        <div class="slide-content">
+          <p class="slide-kicker">Trabajo en equipo</p>
+          <h1>Regla de calificación individual</h1>
+          <table>
+            <thead>
+              <tr><th>Asistencia</th><th>Reporte del equipo</th><th>Nota</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sí</td><td>Contribuyó</td><td>Nota del equipo</td></tr>
+              <tr><td>Sí</td><td>Reportado como no contribuyente por la mayoría</td><td>Defensa dirigida. Si no sostiene el entregable: 0</td></tr>
+              <tr><td>No</td><td>—</td><td>0</td></tr>
+            </tbody>
+          </table>
+          <img class="portada-icon" src="img/gavel.svg" alt="Regla de calificación" style="display:block;width:300px;height:300px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-concepto" id="s09">
+        <div class="slide-content">
+          <p class="slide-kicker">Calendario</p>
+          <h1>Mapa del semestre</h1>
+          <table>
+            <thead>
+              <tr><th>Semanas</th><th>Unidad</th><th>Grupos</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 – 3</td><td>Fundamentos de calidad</td><td>Aleatorios</td></tr>
+              <tr><td>4 – 5</td><td>Referentes para la adopción de prácticas</td><td>Aleatorios</td></tr>
+              <tr><td>6 – 8</td><td>Fundamentación en pruebas</td><td>Fábrica-Escuela</td></tr>
+              <tr><td>9 – 12</td><td>Implementación del aseguramiento de calidad</td><td>Fábrica-Escuela</td></tr>
+              <tr><td>13 – 15</td><td>Prácticas de automatización</td><td>Fábrica-Escuela</td></tr>
+              <tr><td>16</td><td>Consolidación y cierre</td><td>Fábrica-Escuela</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="slide type-concepto" id="s10">
+        <div class="slide-content">
+          <p class="slide-kicker">Calendario · Semanas 1 – 5</p>
+          <h1>Fundamentos y referentes</h1>
+          <ul>
+            <li><strong>Semana 1</strong> — Concepto de calidad, error–defecto–falla, costo de la no-calidad.</li>
+            <li><strong>Semana 2</strong> — Proceso de aseguramiento de la calidad, verificación vs. validación.</li>
+            <li><strong>Semana 3</strong> — Historias de usuario, criterios de aceptación, plan de aseguramiento (SQAP).</li>
+            <li><strong>Semana 4</strong> — Referentes normativos: ISO 9000, ISO 25000, CMMI, IEEE-730.</li>
+            <li><strong>Semana 5</strong> — Deuda técnica, buenas prácticas y herramientas de apoyo.</li>
+          </ul>
+          <p class="slide-eyebrow">Semana 5: entrega 1 de Fábrica-Escuela.</p>
+          <img class="portada-icon" src="img/calendar-days.svg" alt="Calendario" style="display:block;width:200px;height:200px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-concepto" id="s11">
+        <div class="slide-content">
+          <p class="slide-kicker">Calendario · Semanas 6 – 12</p>
+          <h1>Pruebas y aseguramiento</h1>
+          <ul>
+            <li><strong>Semana 6</strong> — Plan de pruebas: alcance, estrategia, criterios de entrada y salida.</li>
+            <li><strong>Semana 7</strong> — Tipos de pruebas: funcional, regresión, humo, rendimiento, seguridad.</li>
+            <li><strong>Semana 8</strong> — Técnicas de caja negra y caja blanca. Pirámide de pruebas.</li>
+            <li><strong>Semana 9</strong> — Ciclo de vida del defecto, severidad vs. prioridad. <em>Inicio: entrega del Trabajo 1.</em></li>
+            <li><strong>Semana 10</strong> — Pruebas unitarias, frameworks, test doubles.</li>
+            <li><strong>Semana 11</strong> — Métricas de calidad: densidad de defectos, DRE, cobertura. <em>Entrega 2 de Fábrica-Escuela.</em></li>
+            <li><strong>Semana 12</strong> — Integración continua: build, test, cobertura, análisis estático.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide type-concepto" id="s12">
+        <div class="slide-content">
+          <p class="slide-kicker">Calendario · Semanas 13 – 16</p>
+          <h1>Automatización y cierre</h1>
+          <ul>
+            <li><strong>Semana 13</strong> — Frameworks de automatización: Selenium, Playwright, Cypress, REST Assured.</li>
+            <li><strong>Semana 14</strong> — Patrones de diseño para pruebas automatizadas: Page Object, data-driven. <em>Entrega 3 de Fábrica-Escuela.</em></li>
+            <li><strong>Semana 15</strong> — Integración de la suite al pipeline. Pruebas inestables (<em>flaky tests</em>).</li>
+            <li><strong>Semana 16</strong> — Entrega del Trabajo 2. Socialización por equipos y cierre del curso.</li>
+          </ul>
+          <img class="portada-icon" src="img/selenium.svg" alt="Automatización" style="display:block;width:200px;height:200px;margin:50px auto 0" />
+        </div>
+      </section>
+
+      <section class="slide type-encuadre" id="s13">
+        <div class="slide-content">
+          <p class="slide-kicker">Los dos trabajos del 25 %</p>
+          <h1>Detalle de los Trabajos</h1>
+
+          <h2>25 % — Trabajo 1: Análisis de riesgo y técnicas de diseño de casos</h2>
+          <ul>
+            <li>Identificar riesgos del módulo: qué puede fallar y con qué impacto</li>
+            <li>Aplicar técnicas de caja negra: partición de equivalencia, valores límite, tablas de decisión</li>
+            <li>Priorizar casos de prueba basado en riesgo, no en intuición</li>
+            <li><em>El sprint entrega los casos; este trabajo explica la estrategia que los justifica</em></li>
+          </ul>
+
+          <h2>25 % — Trabajo 2: Informe ejecutivo de calidad</h2>
+          <ul>
+            <li>Calcular e interpretar métricas: DRE, densidad de defectos, tendencia de deuda técnica</li>
+            <li>Evaluar si el Quality Gate fue suficiente o demasiado permisivo</li>
+            <li>Lecciones aprendidas y recomendaciones concretas para el equipo</li>
+            <li><em>El sprint produce los artefactos; este trabajo produce reflexión y criterio sobre ellos</em></li>
+          </ul>
+
+          <p class="slide-eyebrow">Ambos se desarrollan con las 5 horas semanales de trabajo independiente — no consumen el bloque de 4 horas.</p>
+        </div>
+      </section>
+
+      <section class="slide type-encuadre" id="s14">
+        <div class="slide-content">
+          <p class="slide-kicker">Seguimiento semanal — 20 %</p>
+          <h1>Sistemas de práctica</h1>
+          <table>
+            <thead>
+              <tr><th>Sitio</th><th>Qué ofrece</th><th>Semanas</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ParaBank</td><td>Banca en línea con defectos intencionales</td><td>6, 9</td></tr>
+              <tr><td>SauceDemo</td><td>E-commerce con credenciales de comportamiento diferenciado</td><td>7, 15</td></tr>
+              <tr><td>automationexercise.com</td><td>Flujo e-commerce completo</td><td>8</td></tr>
+              <tr><td>The Internet (Herokuapp)</td><td>Base para automatización</td><td>13</td></tr>
+            </tbody>
+          </table>
+          <p><strong>15 entregables</strong>, uno por semana (1 a 15). Se descartan las <strong>2 notas más bajas</strong>: cuentan 13.</p>
+        </div>
+      </section>
+
+      <section class="slide type-cierre" id="s15">
+        <div class="slide-content">
+          <p class="slide-kicker">Para empezar</p>
+          <h1>Antes de la semana 1</h1>
+          <ul>
+            <li>Revisar el esquema de evaluación y confirmar dudas sobre los pesos.</li>
+            <li>Tener listo el acceso a Zoom, GitHub y las herramientas del curso.</li>
+            <li>Leer el material de la semana 1 antes de la primera cátedra.</li>
+          </ul>
+          <p><strong>La clase de la semana 1 asume que la lectura previa ya se hizo.</strong></p>
+          <img class="portada-icon" src="img/github.svg" alt="GitHub" style="display:block;width:200px;height:200px;margin:50px auto 0" />
+        </div>
+      </section>
+
+    </div>
+
+    <div class="deck-bottombar">
+      <button class="nav-btn" id="prev-btn" title="Anterior (←)">&larr;</button>
+      <span class="slide-counter" id="slide-counter">01 / 15</span>
+      <button class="nav-btn" id="next-btn" title="Siguiente (→)">&rarr;</button>
+    </div>
+  </div>
+
+  <script src="../../topics.js"></script>
+  <script src="../../../assets/js/slides.js"></script>
+  <script src="../../../assets/js/deck-nav.js"></script>
+  <script src="../../../assets/js/share.js"></script>
+</body>
+</html>

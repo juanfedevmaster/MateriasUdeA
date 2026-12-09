@@ -1,0 +1,47 @@
+{
+  "globalHeaders": {
+    "Cache-Control": "no-cache"
+  },
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/*/presentaciones/*",
+      "/*/pdfs/*",
+      "/assets/*",
+      "/freetech-community/guia-basica-java/*",
+      "/*.css",
+      "/*.js",
+      "/*.pdf",
+      "/*.png",
+      "/*.jpg",
+      "/*.jpeg",
+      "/*.svg",
+      "/*.gif",
+      "/*.webp",
+      "/*.ico",
+      "/*.json",
+      "/*.txt",
+      "/*.xml",
+      "/*.webmanifest",
+      "/*.woff",
+      "/*.woff2",
+      "/*.ttf",
+      "/*.otf",
+      "/*.eot",
+      "/*.mp4",
+      "/*.mp3",
+      "/*.wav",
+      "/*.map",
+      "/*.html"
+    ]
+  },
+  "routes": [
+    { "route": "/index.html", "redirect": "/", "statusCode": 301 },
+    { "route": "/perfil-del-profesor/index.html", "redirect": "/perfil-del-profesor/", "statusCode": 301 },
+    { "route": "/tecnicas-de-programacion/index.html", "redirect": "/tecnicas-de-programacion/", "statusCode": 301 },
+    { "route": "/calidad-de-software/index.html", "redirect": "/calidad-de-software/", "statusCode": 301 },
+    { "route": "/arquitectura-de-software/index.html", "redirect": "/arquitectura-de-software/", "statusCode": 301 },
+    { "route": "/diseno-y-analisis-2/index.html", "redirect": "/diseno-y-analisis-2/", "statusCode": 301 },
+    { "route": "/freetech-community/index.html", "redirect": "/freetech-community/", "statusCode": 301 }
+  ]
+}
