@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primera clase de Spring Boot — FreeTech Community</title>
+<meta name="description" content="Arquitectura de Spring Boot, Spring Initializr, estructura de proyecto, inyección de dependencias, controladores REST, verbos HTTP y uso de IA como asistente del curso.">
+<link rel="canonical" href="https://profejuanfe.dev/freetech-community/primera-clase-spring-boot/">
+<meta property="og:title" content="Primera clase de Spring Boot — FreeTech Community">
+<meta property="og:description" content="Arquitectura de Spring Boot, Spring Initializr, estructura de proyecto, inyección de dependencias, controladores REST, verbos HTTP y uso de IA como asistente del curso.">
+<meta property="og:image" content="https://profejuanfe.dev/assets/img/og-image.png">
+<meta property="og:url" content="https://profejuanfe.dev/freetech-community/primera-clase-spring-boot/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+--bg:#f1eee3;
+--card:#ffffff;
+--ink:#16233a;
+--muted:#4a5773;
+--blue:#0f2038;
+--line:#dde8f0;
+--div:#e7e2d2;
+--thead:#dde8f0;
+--code-inline:#e7e2d2;
+--navy:#0f2038;
+--navy2:#0a182c;
+--sky:#e2a63b;
+--pale:#bfdcef;
+--accent-2:#7b2d4e;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+/* --- header con grid blueprint --- */
+header{
+  background:
+    linear-gradient(rgba(191,220,239,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(191,220,239,0.08) 1px,transparent 1px),
+    var(--navy);
+  background-size:32px 32px,32px 32px;
+  color:#fff;
+  padding:0 0 44px;
+}
+.header-nav{display:flex;align-items:center;justify-content:space-between;padding:16px max(4vw,16px);max-width:1040px;margin:0 auto}
+.header-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--sky);font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500}
+.header-brand-mark{width:32px;height:32px;border:1.5px solid var(--sky);border-radius:4px;display:grid;place-items:center;font-weight:700;font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--sky)}
+.header-back{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--pale);font-size:13px;font-family:'IBM Plex Mono',monospace;transition:color .2s}
+.header-back:hover{color:var(--sky)}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:var(--sky)}
+header h1{font-size:clamp(32px,5vw,50px);margin:18px 0 12px;text-wrap:balance}
+.lead{color:var(--pale);font-size:18px;max-width:62ch;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{background:var(--navy2);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.docente{color:var(--pale);font-size:14px;margin-top:16px;font-family:'IBM Plex Mono',monospace}
+/* --- barra sticky --- */
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:10px;border-radius:8px}
+.nav a:hover{background:var(--thead)}
+#print-btn{flex:none;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--navy);color:var(--pale);border:1px solid var(--navy2);border-radius:8px;padding:10px 14px;cursor:pointer;min-height:40px}
+#print-btn:hover{background:var(--navy2);color:#fff}
+#pptx-link{flex:none;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--navy);color:var(--pale);border:1px solid var(--navy2);border-radius:8px;padding:10px 14px;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+#pptx-link:hover{background:var(--navy2);color:#fff}
+.print-hint{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+/* --- contenido principal --- */
+main{padding:48px 0 56px;display:flex;flex-direction:column;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--navy);padding:12px 16px 12px 24px}
+.shead h2{color:#fff;font-size:22px}
+.body{padding:22px 24px 26px}
+.body>*:first-child{margin-top:0}
+.body h3{font-size:19px;margin:26px 0 10px;color:var(--ink)}
+.body p{margin:10px 0;max-width:72ch}
+ol,ul{padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:var(--code-inline);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.code{position:relative;margin:12px 0;background:var(--navy);border-radius:12px;border:1px solid var(--navy2)}
+.code pre{margin:0;padding:16px 18px;padding-right:96px;overflow-x:auto;color:#bfdcef;font:14px/1.6 'JetBrains Mono',monospace;tab-size:4}
+.code pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal;color:inherit}
+.copy{position:absolute;top:8px;right:8px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--navy2);color:var(--pale);border:1px solid #1e3a63;border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.copy:hover{color:#fff}
+.copy.ok{color:var(--sky)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--thead);color:var(--muted);text-align:left;font-size:13px;font-weight:700;padding:10px 14px}
+td{padding:12px 14px;border-top:1px solid var(--div);vertical-align:top}
+td code{white-space:nowrap}
+.note{border:1px solid var(--line);background:var(--thead);border-radius:12px;padding:14px 18px;margin:14px 0}
+.note strong{color:var(--navy)}
+/* --- diagrama de capas --- */
+.layers{display:flex;flex-direction:column;align-items:stretch;max-width:620px;margin:18px auto}
+.lclient,.ldb{background:var(--navy);color:var(--pale);border-radius:12px;padding:12px 16px;text-align:center;font-size:15px}
+.lclient code{background:var(--navy2);color:#fff}
+.ldb{color:var(--sky);font:600 17px 'Space Grotesk',sans-serif;border-radius:40px 40px 12px 12px/22px 22px 12px 12px}
+.layer{border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:var(--card)}
+.layer b{font-family:'Space Grotesk',sans-serif;font-size:18px}
+.layer span{grid-column:1;color:var(--muted);font-size:14px;line-height:1.4}
+.layer em{grid-column:2;grid-row:1/3;align-self:center;font:500 13px 'JetBrains Mono',monospace;font-style:normal;background:var(--navy2);color:#fff;border-radius:999px;padding:5px 12px}
+.layer.main{border:2px solid var(--sky);background:var(--thead)}
+.larrow{height:26px;display:flex;justify-content:center}
+.larrow::after{content:"\2193";font:600 20px sans-serif;color:var(--sky);line-height:26px}
+/* --- sección IA diferenciada --- */
+.card.ia{border:2px solid var(--accent-2)}
+.card.ia .shead{background:var(--accent-2)}
+/* --- footer --- */
+footer{background:var(--navy);color:var(--pale);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:20px}
+footer b{font-family:'Space Grotesk',sans-serif;color:var(--sky)}
+/* --- foco visible --- */
+.nav a:focus-visible,#print-btn:focus-visible,.copy:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+/* --- responsive --- */
+@media(max-width:760px){
+.prog .meter{display:none}
+}
+@media(max-width:600px){
+.body{padding:18px 16px 22px}
+.shead{padding:12px 16px}
+.shead h2{font-size:20px}
+.code pre{font-size:13px;padding-right:18px;padding-top:48px}
+table{font-size:13px}
+th,td{padding:8px 10px}
+td code{white-space:normal}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--div)}
+.stack td{border:0;padding:3px 10px}
+.stack td::before{content:attr(data-l);display:block;font-weight:700;color:var(--muted);font-size:12px}
+.layer{grid-template-columns:minmax(0,1fr)}
+.layer em{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}
+}
+/* --- impresión --- */
+@media print{
+.bar{display:none}
+#print-btn{display:none}
+#pptx-link{display:none}
+.print-hint{display:none}
+.card,.code,.tbl,table,.layers{break-inside:avoid;page-break-inside:avoid}
+header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:#fff}
+.code pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="header-nav">
+  <a href="../../index.html" class="header-brand">
+    <span class="header-brand-mark">JF</span>
+    <span>profejuanfe.dev</span>
+  </a>
+  <a href="../index.html" class="header-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    FreeTech Community
+  </a>
+</nav>
+<div class="wrap">
+<div class="brand"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e2a63b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="3" x2="10" y2="21"/></svg>FreeTech Community</div>
+<h1>Primera clase de Spring Boot</h1>
+<p class="lead">Arquitectura del framework, generación de proyectos con Spring Initializr, estructura de carpetas, inyección de dependencias por constructor, controladores REST y verbos HTTP.</p>
+<div class="pills"><span class="pill">Spring Boot 3.x</span><span class="pill">Java 21</span><span class="pill">Maven</span><span class="pill">6 temas + IA</span><span class="pill">Dominio: tienda de productos</span></div>
+<p class="docente">Profe Juan Felipe Quintana G.</p>
+</div>
+</header>
+
+<div class="bar">
+<div class="wrap">
+<nav class="nav" aria-label="Secciones">
+<a href="#arquitectura">Arquitectura</a>
+<a href="#initializr">Initializr</a>
+<a href="#estructura">Estructura</a>
+<a href="#inyeccion">Inyección</a>
+<a href="#controladores">Controladores</a>
+<a href="#verbos">Verbos HTTP</a>
+<a href="#ia">IA</a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<button type="button" id="print-btn">Descargar PDF</button>
+<a id="pptx-link" href="presentaciones/PrimeraClaseSpringBoot.pptx" download>Descargar presentación (PPTX)</a>
+<small class="print-hint" style="flex-basis:100%;margin-top:0">Desactiva "Encabezados y pies de página" en el diálogo de impresión.</small>
+</div>
+</div>
+</div>
+
+<main class="wrap">
+
+<!-- ============================================================ -->
+<!--  1. ARQUITECTURA DE SPRING BOOT                              -->
+<!-- ============================================================ -->
+<section class="card" id="arquitectura">
+<div class="shead"><h2>Arquitectura de Spring Boot</h2></div>
+<div class="body">
+<!-- TODO: revisar texto introductorio con el profesor -->
+<p>Spring Boot es un framework de Java que permite crear aplicaciones web y APIs REST de forma rápida, con configuración mínima. Se basa en Spring Framework y agrega autoconfiguración, servidores embebidos (Tomcat por defecto) y un ecosistema de starter dependencies que simplifican la integración con bases de datos, seguridad y más.</p>
+<p>Su arquitectura interna sigue el patrón <strong>capas</strong> (Layered Architecture): cada capa tiene una responsabilidad única y se comunica solo con la capa adyacente.</p>
+
+<h3>Diagrama de capas</h3>
+<div class="layers" role="img" aria-label="Capas de Spring Boot: Cliente → Controlador → Servicio → Repositorio → Base de datos">
+<div class="lclient"><code>Cliente</code> (navegador, Postman, frontend)</div>
+<div class="larrow"></div>
+<div class="layer main">
+<b>Capa de Presentación</b>
+<span>Recibe peticiones HTTP y devuelve respuestas JSON</span>
+<em>@RestController</em>
+</div>
+<div class="larrow"></div>
+<div class="layer">
+<b>Capa de Negocio</b>
+<span>Contiene la lógica del dominio y las reglas de negocio</span>
+<em>@Service</em>
+</div>
+<div class="larrow"></div>
+<div class="layer">
+<b>Capa de Datos</b>
+<span>Accede a la base de datos con consultas JPA/SQL</span>
+<em>JpaRepository</em>
+</div>
+<div class="larrow"></div>
+<div class="ldb">PostgreSQL</div>
+</div>
+
+<h3>Inversión de control (IoC) y el contenedor de Spring</h3>
+<p>Spring gestiona el ciclo de vida de los objetos (llamados <strong>beans</strong>) a través del <em>contenedor IoC</em>. En lugar de crear objetos con <code>new</code>, declararás clases con anotaciones (<code>@RestController</code>, <code>@Service</code>, <code>@Repository</code>) y Spring los instancia e inyecta donde se necesiten. Esto reduce el acoplamiento y facilita las pruebas unitarias.</p>
+<div class="note"><strong>¿Por qué Spring Boot?</strong> Configuración automática, servidor web embebido (sin deploy manual en Tomcat), dependencias preempaquetadas (<em>starters</em>) y una comunidad enorme. Con Spring Boot se va de cero a un endpoint funcional en minutos.</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  2. SPRING INITIALIZR                                        -->
+<!-- ============================================================ -->
+<section class="card" id="initializr">
+<div class="shead"><h2>Spring Initializr</h2></div>
+<div class="body">
+<!-- TODO: revisar con el profesor si las dependencias mínimas del curso son solo Spring Web o también JPA/PostgreSQL desde la primera clase -->
+<p><a href="https://start.spring.io" target="_blank" rel="noopener">start.spring.io</a> es el generador oficial de proyectos Spring Boot. Desde ahí configuras el tipo de proyecto, la versión de Java, el gestor de dependencias y los módulos que necesitas.</p>
+
+<h3>Configuración para el curso</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Campo</th><th>Valor del curso</th></tr></thead>
+<tbody>
+<tr><td>Project</td><td>Maven</td></tr>
+<tr><td>Language</td><td>Java</td></tr>
+<tr><td>Spring Boot</td><td>3.x (última estable)</td></tr>
+<tr><td>Group</td><td><code>com.freetech</code></td></tr>
+<tr><td>Artifact</td><td><code>tienda</code></td></tr>
+<tr><td>Java</td><td>21</td></tr>
+<tr><td>Packaging</td><td>Jar</td></tr>
+<tr><td>Dependency</td><td>Spring Web</td></tr>
+</tbody>
+</table></div>
+
+<h3>Fragmento del pom.xml generado</h3>
+<p>Después de descargar y descomprimir el proyecto, el <code>pom.xml</code> tendrá una sección similar a esta:</p>
+<div class="code"><pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+           https://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+  &lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;3.4.0&lt;/version&gt; &lt;!-- TODO: revisar versión con el profesor --&gt;
+    &lt;relativePath/&gt;
+  &lt;/parent&gt;
+
+  &lt;groupId&gt;com.freetech&lt;/groupId&gt;
+  &lt;artifactId&gt;tienda&lt;/artifactId&gt;
+  &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+  &lt;name&gt;tienda&lt;/name&gt;
+
+  &lt;properties&gt;
+    &lt;java.version&gt;21&lt;/java.version&gt;
+  &lt;/properties&gt;
+
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+
+  &lt;build&gt;
+    &lt;plugins&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/build&gt;
+&lt;/project&gt;</code></pre></div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  3. ESTRUCTURA DE UN PROYECTO                                -->
+<!-- ============================================================ -->
+<section class="card" id="estructura">
+<div class="shead"><h2>Estructura de un proyecto</h2></div>
+<div class="body">
+<!-- TODO: confirmar con el profesor si se incluye la carpeta dto/ desde la primera clase -->
+<p>Spring Boot genera una estructura de carpetas Maven estándar. El código fuente vive en <code>src/main/java</code> y las pruebas en <code>src/test/java</code>. Dentro del paquete principal organizamos el código en subcarpetas por responsabilidad (capa).</p>
+
+<h3>Árbol de carpetas del proyecto <code>tienda</code></h3>
+<div class="code"><pre><code>tienda/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/freetech/tienda/
+│   │   │       ├── TiendaApplication.java     ← punto de entrada (@SpringBootApplication)
+│   │   │       ├── controller/
+│   │   │       │   └── ProductoController.java
+│   │   │       ├── service/
+│   │   │       │   └── ProductoService.java
+│   │   │       ├── repository/
+│   │   │       │   └── ProductoRepository.java
+│   │   │       └── model/
+│   │   │           └── Producto.java
+│   │   └── resources/
+│   │       ├── application.properties         ← configuración (puerto, BD, etc.)
+│   │       └── static/                        ← archivos estáticos opcionales
+│   └── test/
+│       └── java/
+│           └── com/freetech/tienda/
+│               └── TiendaApplicationTests.java
+├── pom.xml
+└── README.md</code></pre></div>
+
+<h3>Clases principales</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Clase / Archivo</th><th>Responsabilidad</th><th>Anotación clave</th></tr></thead>
+<tbody>
+<tr><td><code>TiendaApplication.java</code></td><td>Punto de entrada; inicia el servidor embebido</td><td><code>@SpringBootApplication</code></td></tr>
+<tr><td><code>ProductoController.java</code></td><td>Expone los endpoints HTTP de la API</td><td><code>@RestController</code></td></tr>
+<tr><td><code>ProductoService.java</code></td><td>Lógica de negocio sobre productos</td><td><code>@Service</code></td></tr>
+<tr><td><code>ProductoRepository.java</code></td><td>Acceso a la base de datos</td><td><code>@Repository</code> / <code>JpaRepository</code></td></tr>
+<tr><td><code>Producto.java</code></td><td>Modelo de datos (entidad de dominio)</td><td><code>@Entity</code> (con JPA)</td></tr>
+<tr><td><code>application.properties</code></td><td>Configuración: puerto, datasource, logs</td><td>—</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  4. INYECCIÓN DE DEPENDENCIAS                                -->
+<!-- ============================================================ -->
+<section class="card" id="inyeccion">
+<div class="shead"><h2>Inyección de dependencias</h2></div>
+<div class="body">
+<!-- TODO: revisar con el profesor si se muestran las tres formas (@Autowired, setter, constructor) o solo constructor -->
+<p>La <strong>inyección de dependencias</strong> (Dependency Injection, DI) es el mecanismo por el cual Spring suministra automáticamente los objetos que una clase necesita. En lugar de que <code>ProductoController</code> cree su propia instancia de <code>ProductoService</code> con <code>new</code>, Spring la crea y la inyecta al construir el controlador.</p>
+
+<h3>Formas de inyección en Spring</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Estilo</th><th>Cómo se ve</th><th>Recomendado</th></tr></thead>
+<tbody>
+<tr><td>Por constructor</td><td>El colaborador se pasa como parámetro del constructor</td><td>Sí — preferido para clases de producción</td></tr>
+<tr><td>Con <code>@Autowired</code></td><td>Anotación directamente sobre el campo o el setter</td><td>No recomendado en campo; evitar en nuevo código</td></tr>
+<tr><td>Con <code>@Bean</code></td><td>Método en una clase <code>@Configuration</code> que devuelve el objeto</td><td>Cuando se integra código de terceros</td></tr>
+</tbody>
+</table></div>
+
+<h3>Inyección por constructor — dominio tienda</h3>
+<div class="code"><pre><code>package com.freetech.tienda.service;
+
+import com.freetech.tienda.model.Producto;
+import com.freetech.tienda.repository.ProductoRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProductoService {
+
+    private final ProductoRepository productoRepository;
+
+    // Spring detecta el único constructor y resuelve la dependencia automáticamente.
+    // A partir de Spring 4.3 no hace falta @Autowired si hay un solo constructor.
+    public ProductoService(ProductoRepository productoRepository) {
+        this.productoRepository = productoRepository;
+    }
+
+    public List&lt;Producto&gt; listar() {
+        return productoRepository.findAll();
+    }
+
+    public Producto guardar(Producto producto) {
+        return productoRepository.save(producto);
+    }
+
+    public void eliminar(Long id) {
+        productoRepository.deleteById(id);
+    }
+}</code></pre></div>
+
+<div class="note"><strong>¿Por qué constructor?</strong> La dependencia queda marcada como <code>final</code> (no cambia después de construir el objeto), el compilador detecta si falta y las pruebas unitarias no necesitan Spring para pasar un mock: basta con <code>new ProductoService(mockRepo)</code>.</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  5. CONTROLADORES REST                                       -->
+<!-- ============================================================ -->
+<section class="card" id="controladores">
+<div class="shead"><h2>Controladores REST</h2></div>
+<div class="body">
+<!-- TODO: revisar con el profesor si se incluye @ResponseBody explícito o se explica que @RestController ya lo incorpora -->
+<p>Un <strong>controlador REST</strong> en Spring es una clase anotada con <code>@RestController</code> que mapea métodos Java a rutas HTTP. Cada método puede responder con un objeto Java que Spring serializa automáticamente a JSON. La anotación <code>@RequestMapping</code> define el prefijo de ruta para todos los métodos de la clase.</p>
+
+<h3>Anotaciones más usadas</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Anotación</th><th>Propósito</th></tr></thead>
+<tbody>
+<tr><td><code>@RestController</code></td><td>Marca la clase como controlador REST; combina <code>@Controller</code> + <code>@ResponseBody</code></td></tr>
+<tr><td><code>@RequestMapping("/ruta")</code></td><td>Prefijo de URL para todos los métodos del controlador</td></tr>
+<tr><td><code>@GetMapping</code></td><td>Maneja peticiones GET</td></tr>
+<tr><td><code>@PostMapping</code></td><td>Maneja peticiones POST</td></tr>
+<tr><td><code>@PutMapping("/{id}")</code></td><td>Maneja peticiones PUT para un recurso específico</td></tr>
+<tr><td><code>@DeleteMapping("/{id}")</code></td><td>Maneja peticiones DELETE para un recurso específico</td></tr>
+<tr><td><code>@PathVariable</code></td><td>Extrae un segmento de la URL (<code>/{id}</code>)</td></tr>
+<tr><td><code>@RequestBody</code></td><td>Deserializa el cuerpo JSON de la petición a un objeto Java</td></tr>
+<tr><td><code>@ResponseStatus</code></td><td>Establece el código HTTP de la respuesta</td></tr>
+</tbody>
+</table></div>
+
+<h3>ProductoController — ejemplo completo</h3>
+<div class="code"><pre><code>package com.freetech.tienda.controller;
+
+import com.freetech.tienda.model.Producto;
+import com.freetech.tienda.service.ProductoService;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/productos")
+public class ProductoController {
+
+    private final ProductoService productoService;
+
+    public ProductoController(ProductoService productoService) {
+        this.productoService = productoService;
+    }
+
+    // GET /api/productos → lista todos los productos → 200 OK
+    @GetMapping
+    public List&lt;Producto&gt; listar() {
+        return productoService.listar();
+    }
+
+    // GET /api/productos/{id} → un producto por ID → 200 OK
+    @GetMapping("/{id}")
+    public Producto obtener(@PathVariable Long id) {
+        return productoService.obtenerPorId(id);
+    }
+
+    // POST /api/productos → crea un producto → 201 Created
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Producto crear(@RequestBody Producto producto) {
+        return productoService.guardar(producto);
+    }
+
+    // PUT /api/productos/{id} → reemplaza un producto → 200 OK
+    @PutMapping("/{id}")
+    public Producto actualizar(@PathVariable Long id,
+                               @RequestBody Producto producto) {
+        return productoService.actualizar(id, producto);
+    }
+
+    // DELETE /api/productos/{id} → elimina un producto → 204 No Content
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminar(@PathVariable Long id) {
+        productoService.eliminar(id);
+    }
+}</code></pre></div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  6. VERBOS HTTP                                              -->
+<!-- ============================================================ -->
+<section class="card" id="verbos">
+<div class="shead"><h2>Verbos HTTP</h2></div>
+<div class="body">
+<!-- TODO: revisar con el profesor si se amplía la semántica de PATCH y se agrega ejemplo con @PatchMapping -->
+<p>El protocolo HTTP define <strong>métodos (verbos)</strong> que indican la operación que se quiere realizar sobre un recurso. En una API REST para la tienda de productos, cada verbo tiene una semántica precisa y un código de respuesta esperado.</p>
+
+<div class="tbl"><table class="stack">
+<thead><tr><th>Verbo</th><th>Operación</th><th>Ruta de ejemplo</th><th>Código de respuesta</th><th>Idempotente</th></tr></thead>
+<tbody>
+<tr>
+  <td><code>GET</code></td>
+  <td>Leer un recurso o colección. No modifica el servidor.</td>
+  <td><code>GET /api/productos</code><br><code>GET /api/productos/1</code></td>
+  <td>200 OK</td>
+  <td>Sí</td>
+</tr>
+<tr>
+  <td><code>POST</code></td>
+  <td>Crear un nuevo recurso. El servidor asigna el identificador.</td>
+  <td><code>POST /api/productos</code></td>
+  <td>201 Created</td>
+  <td>No</td>
+</tr>
+<tr>
+  <td><code>PUT</code></td>
+  <td>Reemplazar completamente un recurso existente.</td>
+  <td><code>PUT /api/productos/1</code></td>
+  <td>200 OK</td>
+  <td>Sí</td>
+</tr>
+<tr>
+  <td><code>DELETE</code></td>
+  <td>Eliminar un recurso.</td>
+  <td><code>DELETE /api/productos/1</code></td>
+  <td>204 No Content</td>
+  <td>Sí</td>
+</tr>
+<tr>
+  <td><code>PATCH</code></td>
+  <td>Actualizar parcialmente un recurso (solo los campos enviados).</td>
+  <td><code>PATCH /api/productos/1</code></td>
+  <td>200 OK</td>
+  <td>Depende</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3>Códigos de respuesta más comunes</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Código</th><th>Nombre</th><th>Cuándo se usa</th></tr></thead>
+<tbody>
+<tr><td><code>200 OK</code></td><td>Éxito general</td><td>GET, PUT, PATCH exitosos</td></tr>
+<tr><td><code>201 Created</code></td><td>Recurso creado</td><td>POST exitoso</td></tr>
+<tr><td><code>204 No Content</code></td><td>Sin cuerpo de respuesta</td><td>DELETE exitoso</td></tr>
+<tr><td><code>400 Bad Request</code></td><td>Petición inválida</td><td>Validación fallida en el body</td></tr>
+<tr><td><code>404 Not Found</code></td><td>Recurso no encontrado</td><td>GET/PUT/DELETE de un ID inexistente</td></tr>
+<tr><td><code>500 Internal Server Error</code></td><td>Error del servidor</td><td>Excepción no controlada</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  7. IA COMO ASISTENTE DEL CURSO                             -->
+<!-- ============================================================ -->
+<section class="card ia" id="ia">
+<div class="shead">
+  <h2>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:8px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    IA como asistente del curso
+  </h2>
+</div>
+<div class="body">
+<p>En este curso usamos <strong>Claude</strong> (de Anthropic) como asistente de programación. Esta sección explica cómo estructurar un buen prompt y las reglas de uso acordadas para el curso.</p>
+
+<h3>Configuración del agente: estructura básica de un prompt</h3>
+<!-- TODO: prompt final del profesor (Parte B) — el prompt completo se construye en clase -->
+<p>Un prompt bien estructurado le da a Claude el contexto necesario para responderte con precisión. Usa este esquema como guía antes de escribir cualquier prompt de código:</p>
+<ol>
+<li><strong>Rol / Contexto</strong> — ¿Quién es Claude en esta conversación? <br><em>Ejemplo: "Eres un asistente de programación Java especializado en Spring Boot 3."</em></li>
+<li><strong>Objetivo</strong> — ¿Qué quieres exactamente? Sé específico: qué clase, qué comportamiento, qué restricciones.<br><em>Ejemplo: "Genera un ProductoService con inyección por constructor y un método listar() que devuelva todos los productos."</em></li>
+<li><strong>Restricciones</strong> — Lo que NO debe hacer o lo que debe respetar.<br><em>Ejemplo: "No uses @Autowired en campo. Usa Java 21. El paquete base es com.freetech.tienda."</em></li>
+<li><strong>Formato de salida</strong> — ¿Código solo? ¿Con explicación? ¿Con pruebas?<br><em>Ejemplo: "Devuelve solo el código Java, sin explicaciones adicionales."</em></li>
+<li><strong>Ejemplos</strong> (opcional) — Si tienes código existente, compártelo para que Claude mantenga consistencia.</li>
+</ol>
+<div class="note"><strong>Recuerda:</strong> el prompt completo del curso se construye en clase con el profesor. Lo anterior es una guía de estructura general.</div>
+
+<h3>Reglas de uso de IA para el curso</h3>
+<!-- TODO: reglas definitivas del profesor (Parte B) — estas son reglas de ejemplo -->
+<p>Las siguientes reglas aplican al uso de cualquier herramienta de IA (Claude, ChatGPT, Copilot, etc.) en las actividades del curso. Son de ejemplo y el profesor las confirmará o ajustará:</p>
+<ol>
+<li>Declara explícitamente en cada entrega qué partes del código fueron generadas o modificadas con ayuda de IA.</li>
+<li>Debes entender y ser capaz de explicar en detalle todo el código que entregas, independientemente de cómo fue generado.</li>
+<li>No pegues credenciales, tokens, datos de clientes ni información sensible en ningún chat de IA.</li>
+<li>No uses IA para resolver exámenes ni evaluaciones individuales, salvo que el enunciado lo indique explícitamente.</li>
+<li>Si el código generado no funciona, intenta depurarlo tú primero antes de pedir otra generación; aprenderás más del error que del código correcto.</li>
+</ol>
+</div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>Primera clase de Spring Boot · FreeTech Community</span><b>Profe JuanFe</b></div></footer>
+
+<script>
+{
+for(const t of document.querySelectorAll('table.stack')){const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);for(const tr of t.querySelectorAll('tbody tr'))[...tr.children].forEach((td,i)=>{if(!td.dataset.l)td.dataset.l=h[i]||''})}
+for(const box of document.querySelectorAll('.code')){
+const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copiar';
+b.addEventListener('click',async()=>{const txt=box.querySelector('code').textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Copiado';b.classList.add('ok')}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado'}setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600)});
+box.appendChild(b)}
+const printBtn=document.getElementById('print-btn');
+if(printBtn){printBtn.addEventListener('click',()=>{if(typeof window.print==='function')window.print()})}
+}
+</script>
+</body>
+</html>

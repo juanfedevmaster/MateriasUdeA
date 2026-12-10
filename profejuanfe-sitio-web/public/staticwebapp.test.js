@@ -65,6 +65,12 @@ describe('public/staticwebapp.config.json', () => {
     expect(config.navigationFallback.exclude).toContain('/freetech-community/guia-basica-java/*')
   })
 
+  it('navigationFallback.exclude incluye primera-clase-spring-boot', () => {
+    expect(config.navigationFallback.exclude).toContain(
+      '/freetech-community/primera-clase-spring-boot/*'
+    )
+  })
+
   it('navigationFallback.exclude incluye extensiones de archivo (al menos .css y .js)', () => {
     const exclude = config.navigationFallback.exclude
     const hasCss = exclude.some((p) => p.includes('.css'))

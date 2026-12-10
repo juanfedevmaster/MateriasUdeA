@@ -150,6 +150,77 @@ describe('Course — filtro de búsqueda', () => {
   })
 })
 
+describe('HU-005 — tarjeta "Primera clase de Spring Boot" en el índice de FreeTech', () => {
+  it('la tarjeta aparece con su título en el índice del curso', () => {
+    renderCourse('/freetech-community/')
+    expect(screen.getByText('Primera clase de Spring Boot')).toBeInTheDocument()
+  })
+
+  it('la tarjeta tiene un enlace que apunta al HTML estático', () => {
+    renderCourse('/freetech-community/')
+    const link = screen.getByRole('link', { name: /Primera clase de Spring Boot/i })
+    expect(link).toBeInTheDocument()
+    expect(link.href).toContain('/freetech-community/primera-clase-spring-boot/index.html')
+  })
+
+  it('el subtítulo de la tarjeta es visible', () => {
+    renderCourse('/freetech-community/')
+    expect(
+      screen.getByText(
+        'Arquitectura, Spring Initializr, inyección de dependencias, controladores REST y uso de IA'
+      )
+    ).toBeInTheDocument()
+  })
+
+  it('la sesión aparece en el grupo "Semana 1"', () => {
+    renderCourse('/freetech-community/')
+    expect(screen.getByText('Semana 1')).toBeInTheDocument()
+  })
+})
+
+describe('HU-005 — fuente de datos freetech-community.js', () => {
+  it('el array exportado contiene el objeto con slug="primera-clase-spring-boot"', async () => {
+    const { default: topics } = await import(
+      '../../src/data/topics/freetech-community.js'
+    )
+    const entry = topics.find((t) => t.slug === 'primera-clase-spring-boot')
+    expect(entry).toBeDefined()
+  })
+
+  it('la entrada tiene week:1', async () => {
+    const { default: topics } = await import(
+      '../../src/data/topics/freetech-community.js'
+    )
+    const entry = topics.find((t) => t.slug === 'primera-clase-spring-boot')
+    expect(entry.week).toBe(1)
+  })
+
+  it('la entrada tiene url que apunta al HTML estático', async () => {
+    const { default: topics } = await import(
+      '../../src/data/topics/freetech-community.js'
+    )
+    const entry = topics.find((t) => t.slug === 'primera-clase-spring-boot')
+    expect(entry.url).toBe('primera-clase-spring-boot/index.html')
+  })
+
+  it('la entrada tiene available:true', async () => {
+    const { default: topics } = await import(
+      '../../src/data/topics/freetech-community.js'
+    )
+    const entry = topics.find((t) => t.slug === 'primera-clase-spring-boot')
+    expect(entry.available).toBe(true)
+  })
+
+  it('la entrada tiene title y subtitle', async () => {
+    const { default: topics } = await import(
+      '../../src/data/topics/freetech-community.js'
+    )
+    const entry = topics.find((t) => t.slug === 'primera-clase-spring-boot')
+    expect(entry.title).toBeTruthy()
+    expect(entry.subtitle).toBeTruthy()
+  })
+})
+
 describe('Course — slug no válido redirige a home', () => {
   it('slug inexistente renderiza Home', () => {
     render(

@@ -14,4 +14,12 @@ export default [
     subtitle: 'Fundamentos de Java 21: sintaxis, clases, interfaces, colecciones, streams y más',
     available: true,
   },
+  {
+    week: 1,
+    slug: 'primera-clase-spring-boot',
+    url: 'primera-clase-spring-boot/index.html',
+    title: 'Primera clase de Spring Boot',
+    subtitle: 'Arquitectura, Spring Initializr, inyección de dependencias, controladores REST y uso de IA',
+    available: true,
+  },
 ]

@@ -1,0 +1,3 @@
+# Solicitud original
+
+En la pagina "freetech-community/" se requiere agregar una presentación para la primera clase de Springboot. La primera clase requiere de los siguientes temas: Arquitectura de Springboot, Spring initializr, estructura de un proyecto, inyeccion de dependencias, controladores rest, y verbos http. Adicional hay un tema de IA de ayuda como asistente, el cual incluye como configurar un agente para configuracion de un proyecto de springboot, y regla de uso para el curso. Quiero que se cree la presentacion, que se pueda vizualizacion como lo hace por ejemplo "freetech-community/guia-basica-java/index.html", y de ser posible que se pueda exportar como pdf, para que los estudiantes puedan quedar con sus memorias.

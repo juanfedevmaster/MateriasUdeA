@@ -17,6 +17,7 @@
       "/freetech-community/pdfs/*",
       "/assets/*",
       "/freetech-community/guia-basica-java/*",
+      "/freetech-community/primera-clase-spring-boot/*",
       "/*.css",
       "/*.js",
       "/*.pdf",
