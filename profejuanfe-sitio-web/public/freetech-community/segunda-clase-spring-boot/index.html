@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segunda clase de Spring Boot — FreeTech Community</title>
+<meta name="description" content="DTOs y por qué usarlos, mapeo entre entidad y DTO, validación con Bean Validation, manejo de excepciones con @ControllerAdvice, respuestas de error estandarizadas y uso de IA como asistente del curso.">
+<link rel="canonical" href="https://profejuanfe.dev/freetech-community/segunda-clase-spring-boot/">
+<meta property="og:title" content="Segunda clase de Spring Boot — FreeTech Community">
+<meta property="og:description" content="DTOs y por qué usarlos, mapeo entre entidad y DTO, validación con Bean Validation, manejo de excepciones con @ControllerAdvice, respuestas de error estandarizadas y uso de IA como asistente del curso.">
+<meta property="og:image" content="https://profejuanfe.dev/assets/img/og-image.png">
+<meta property="og:url" content="https://profejuanfe.dev/freetech-community/segunda-clase-spring-boot/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+--bg:#f1eee3;
+--card:#ffffff;
+--ink:#16233a;
+--muted:#4a5773;
+--blue:#0f2038;
+--line:#dde8f0;
+--div:#e7e2d2;
+--thead:#dde8f0;
+--code-inline:#e7e2d2;
+--navy:#0f2038;
+--navy2:#0a182c;
+--sky:#e2a63b;
+--pale:#bfdcef;
+--accent-2:#7b2d4e;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+/* --- header con grid blueprint --- */
+header{
+  background:
+    linear-gradient(rgba(191,220,239,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(191,220,239,0.08) 1px,transparent 1px),
+    var(--navy);
+  background-size:32px 32px,32px 32px;
+  color:#fff;
+  padding:0 0 44px;
+}
+.header-nav{display:flex;align-items:center;justify-content:space-between;padding:16px max(4vw,16px);max-width:1040px;margin:0 auto}
+.header-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--sky);font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500}
+.header-brand-mark{width:32px;height:32px;border:1.5px solid var(--sky);border-radius:4px;display:grid;place-items:center;font-weight:700;font-size:13px;font-family:'IBM Plex Mono',monospace;color:var(--sky)}
+.header-back{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--pale);font-size:13px;font-family:'IBM Plex Mono',monospace;transition:color .2s}
+.header-back:hover{color:var(--sky)}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;color:var(--sky)}
+header h1{font-size:clamp(32px,5vw,50px);margin:18px 0 12px;text-wrap:balance}
+.lead{color:var(--pale);font-size:18px;max-width:62ch;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{background:var(--navy2);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.docente{color:var(--pale);font-size:14px;margin-top:16px;font-family:'IBM Plex Mono',monospace}
+/* --- barra sticky --- */
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:10px;border-radius:8px}
+.nav a:hover{background:var(--thead)}
+#print-btn{flex:none;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--navy);color:var(--pale);border:1px solid var(--navy2);border-radius:8px;padding:10px 14px;cursor:pointer;min-height:40px}
+#print-btn:hover{background:var(--navy2);color:#fff}
+#pptx-link{flex:none;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--navy);color:var(--pale);border:1px solid var(--navy2);border-radius:8px;padding:10px 14px;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+#pptx-link:hover{background:var(--navy2);color:#fff}
+.print-hint{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+/* --- contenido principal --- */
+main{padding:48px 0 56px;display:flex;flex-direction:column;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--navy);padding:12px 16px 12px 24px}
+.shead h2{color:#fff;font-size:22px}
+.body{padding:22px 24px 26px}
+.body>*:first-child{margin-top:0}
+.body h3{font-size:19px;margin:26px 0 10px;color:var(--ink)}
+.body p{margin:10px 0;max-width:72ch}
+ol,ul{padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:var(--code-inline);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.code{position:relative;margin:12px 0;background:var(--navy);border-radius:12px;border:1px solid var(--navy2)}
+.code pre{margin:0;padding:16px 18px;padding-right:96px;overflow-x:auto;color:#bfdcef;font:14px/1.6 'JetBrains Mono',monospace;tab-size:4}
+.code pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal;color:inherit}
+.copy{position:absolute;top:8px;right:8px;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--navy2);color:var(--pale);border:1px solid #1e3a63;border-radius:8px;padding:8px 12px;cursor:pointer;min-height:36px}
+.copy:hover{color:#fff}
+.copy.ok{color:var(--sky)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--thead);color:var(--muted);text-align:left;font-size:13px;font-weight:700;padding:10px 14px}
+td{padding:12px 14px;border-top:1px solid var(--div);vertical-align:top}
+td code{white-space:nowrap}
+.note{border:1px solid var(--line);background:var(--thead);border-radius:12px;padding:14px 18px;margin:14px 0}
+.note strong{color:var(--navy)}
+/* --- diagrama de flujo --- */
+.layers{display:flex;flex-direction:column;align-items:stretch;max-width:620px;margin:18px auto}
+.lclient,.ldb{background:var(--navy);color:var(--pale);border-radius:12px;padding:12px 16px;text-align:center;font-size:15px}
+.lclient code{background:var(--navy2);color:#fff}
+.ldb{color:var(--sky);font:600 17px 'Space Grotesk',sans-serif;border-radius:40px 40px 12px 12px/22px 22px 12px 12px}
+.layer{border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:var(--card)}
+.layer b{font-family:'Space Grotesk',sans-serif;font-size:18px}
+.layer span{grid-column:1;color:var(--muted);font-size:14px;line-height:1.4}
+.layer em{grid-column:2;grid-row:1/3;align-self:center;font:500 13px 'JetBrains Mono',monospace;font-style:normal;background:var(--navy2);color:#fff;border-radius:999px;padding:5px 12px}
+.layer.main{border:2px solid var(--sky);background:var(--thead)}
+.larrow{height:26px;display:flex;justify-content:center}
+.larrow::after{content:"\2193";font:600 20px sans-serif;color:var(--sky);line-height:26px}
+/* --- sección IA diferenciada --- */
+.card.ia{border:2px solid var(--accent-2)}
+.card.ia .shead{background:var(--accent-2)}
+/* --- footer --- */
+footer{background:var(--navy);color:var(--pale);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:20px}
+footer b{font-family:'Space Grotesk',sans-serif;color:var(--sky)}
+/* --- foco visible --- */
+.nav a:focus-visible,#print-btn:focus-visible,.copy:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+/* --- responsive --- */
+@media(max-width:760px){
+.prog .meter{display:none}
+}
+@media(max-width:600px){
+.body{padding:18px 16px 22px}
+.shead{padding:12px 16px}
+.shead h2{font-size:20px}
+.code pre{font-size:13px;padding-right:18px;padding-top:48px}
+table{font-size:13px}
+th,td{padding:8px 10px}
+td code{white-space:normal}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--div)}
+.stack td{border:0;padding:3px 10px}
+.stack td::before{content:attr(data-l);display:block;font-weight:700;color:var(--muted);font-size:12px}
+.layer{grid-template-columns:minmax(0,1fr)}
+.layer em{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}
+}
+/* --- impresión --- */
+@media print{
+.bar{display:none}
+#print-btn{display:none}
+#pptx-link{display:none}
+.print-hint{display:none}
+.card,.code,.tbl,table,.layers{break-inside:avoid;page-break-inside:avoid}
+header{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:#fff}
+.code pre{white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="header-nav">
+  <a href="../../index.html" class="header-brand">
+    <span class="header-brand-mark">JF</span>
+    <span>profejuanfe.dev</span>
+  </a>
+  <a href="../index.html" class="header-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    FreeTech Community
+  </a>
+</nav>
+<div class="wrap">
+<div class="brand"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e2a63b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="3" x2="10" y2="21"/></svg>FreeTech Community</div>
+<h1>Segunda clase de Spring Boot</h1>
+<p class="lead">DTOs y por qué usarlos, mapeo entre entidad y DTO, validación de datos con Bean Validation, manejo centralizado de excepciones y respuestas de error estandarizadas.</p>
+<div class="pills"><span class="pill">Spring Boot 3.x</span><span class="pill">Java 21</span><span class="pill">Bean Validation</span><span class="pill">5 temas + IA</span><span class="pill">Dominio: tienda de productos</span></div>
+<p class="docente">Profe Juan Felipe Quintana G.</p>
+</div>
+</header>
+
+<div class="bar">
+<div class="wrap">
+<nav class="nav" aria-label="Secciones">
+<a href="#dtos">DTOs</a>
+<a href="#mapeo">Mapeo</a>
+<a href="#validacion">Validación</a>
+<a href="#excepciones">Excepciones</a>
+<a href="#respuestas-error">Respuestas de error</a>
+<a href="#ia">IA</a>
+</nav>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+<button type="button" id="print-btn">Descargar PDF</button>
+<a id="pptx-link" href="presentaciones/SegundaClaseSpringBoot.pptx" download>Descargar presentación (PPTX)</a>
+<small class="print-hint" style="flex-basis:100%;margin-top:0">Desactiva "Encabezados y pies de página" en el diálogo de impresión.</small>
+</div>
+</div>
+</div>
+
+<main class="wrap">
+
+<!-- ============================================================ -->
+<!--  1. ¿QUÉ ES UN DTO?                                          -->
+<!-- ============================================================ -->
+<section class="card" id="dtos" style="margin-top:12px">
+<div class="shead"><h2>¿Qué es un DTO y por qué usarlo?</h2></div>
+<div class="body">
+<!-- TODO: revisar texto introductorio con el profesor -->
+<p>Un <strong>DTO</strong> (<em>Data Transfer Object</em>) es un objeto simple cuyo único propósito es transportar datos entre las capas de la aplicación, especialmente entre el controlador y el cliente. A diferencia de la <strong>entidad</strong> (que representa una tabla en la base de datos), el DTO modela exactamente lo que la API expone o recibe.</p>
+<p>En la primera clase <code>ProductoController</code> devolvía la entidad <code>Producto</code> directamente. Eso acopla la API al modelo de base de datos: cualquier cambio en la tabla cambia el contrato de la API, y se arriesga a exponer campos internos.</p>
+
+<h3>Problemas de exponer la entidad directamente</h3>
+<ul>
+<li><strong>Acoplamiento:</strong> el JSON de la API queda atado al esquema de la base de datos.</li>
+<li><strong>Exposición de datos:</strong> campos internos (costo, auditoría, relaciones) viajan al cliente sin querer.</li>
+<li><strong>Entradas inseguras:</strong> el cliente podría enviar campos que no debería poder modificar (por ejemplo, el <code>id</code>).</li>
+</ul>
+
+<h3>Flujo de datos con DTO</h3>
+<div class="layers" role="img" aria-label="Flujo: Cliente envía/recibe DTO, el controlador lo pasa al servicio, que mapea a entidad y la persiste">
+<div class="lclient"><code>Cliente</code> envía y recibe <code>ProductoDTO</code> (JSON)</div>
+<div class="larrow"></div>
+<div class="layer main">
+<b>Controlador</b>
+<span>Recibe y devuelve DTOs; nunca expone la entidad</span>
+<em>@RestController</em>
+</div>
+<div class="larrow"></div>
+<div class="layer">
+<b>Servicio</b>
+<span>Mapea DTO ↔ entidad y aplica la lógica de negocio</span>
+<em>@Service</em>
+</div>
+<div class="larrow"></div>
+<div class="ldb">Entidad Producto → BD</div>
+</div>
+
+<h3>Ejemplo: ProductoDTO como <code>record</code> de Java 21</h3>
+<p>En Java 21 un <code>record</code> es ideal para un DTO: inmutable, conciso y con <code>equals</code>/<code>hashCode</code> automáticos.</p>
+<div class="code"><pre><code>package com.freetech.tienda.dto;
+
+import java.math.BigDecimal;
+
+// DTO de respuesta: lo que la API devuelve al cliente.
+public record ProductoDTO(
+        Long id,
+        String nombre,
+        BigDecimal precio,
+        Integer stock
+) {}</code></pre></div>
+<div class="note"><strong>Idea clave:</strong> la entidad vive hacia la base de datos; el DTO vive hacia el cliente. El servicio es el puente entre ambos.</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  2. MAPEO ENTIDAD ↔ DTO                                      -->
+<!-- ============================================================ -->
+<section class="card" id="mapeo">
+<div class="shead"><h2>Mapeo entre entidad y DTO</h2></div>
+<div class="body">
+<!-- TODO: revisar con el profesor si se introduce MapStruct en esta clase o se deja para más adelante -->
+<p>El <strong>mapeo</strong> es la conversión entre la entidad y el DTO. En esta clase lo hacemos <strong>manualmente</strong> dentro del servicio, para entender qué ocurre antes de automatizarlo con una librería.</p>
+
+<h3>Dos DTOs según la dirección</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>DTO</th><th>Dirección</th><th>Para qué</th></tr></thead>
+<tbody>
+<tr><td><code>ProductoDTO</code></td><td>Salida (respuesta)</td><td>Lo que la API devuelve: incluye el <code>id</code> generado</td></tr>
+<tr><td><code>CrearProductoDTO</code></td><td>Entrada (petición)</td><td>Lo que el cliente envía al crear: sin <code>id</code>, con validaciones</td></tr>
+</tbody>
+</table></div>
+
+<h3>Mapeo manual en el servicio</h3>
+<div class="code"><pre><code>package com.freetech.tienda.service;
+
+import com.freetech.tienda.dto.CrearProductoDTO;
+import com.freetech.tienda.dto.ProductoDTO;
+import com.freetech.tienda.model.Producto;
+import com.freetech.tienda.repository.ProductoRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProductoService {
+
+    private final ProductoRepository productoRepository;
+
+    public ProductoService(ProductoRepository productoRepository) {
+        this.productoRepository = productoRepository;
+    }
+
+    // Entidad → DTO de salida
+    private ProductoDTO toDTO(Producto p) {
+        return new ProductoDTO(p.getId(), p.getNombre(), p.getPrecio(), p.getStock());
+    }
+
+    // DTO de entrada → entidad nueva
+    private Producto toEntity(CrearProductoDTO dto) {
+        Producto p = new Producto();
+        p.setNombre(dto.nombre());
+        p.setPrecio(dto.precio());
+        p.setStock(dto.stock());
+        return p;
+    }
+
+    public List&lt;ProductoDTO&gt; listar() {
+        return productoRepository.findAll().stream().map(this::toDTO).toList();
+    }
+
+    public ProductoDTO crear(CrearProductoDTO dto) {
+        Producto guardado = productoRepository.save(toEntity(dto));
+        return toDTO(guardado);
+    }
+}</code></pre></div>
+<div class="note"><strong>¿Y MapStruct?</strong> <!-- TODO: confirmar con el profesor -->Cuando el mapeo manual crece, librerías como <em>MapStruct</em> lo generan en tiempo de compilación. Primero conviene entender el mapeo a mano.</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  3. VALIDACIÓN CON BEAN VALIDATION                           -->
+<!-- ============================================================ -->
+<section class="card" id="validacion">
+<div class="shead"><h2>Validación con Bean Validation</h2></div>
+<div class="body">
+<!-- TODO: revisar con el profesor si se incluyen validaciones personalizadas (@Constraint) o solo las estándar -->
+<p>La <strong>validación</strong> garantiza que los datos que entran a la API cumplan las reglas del negocio antes de llegar a la base de datos. Spring Boot integra <strong>Bean Validation</strong> (Jakarta Validation): se anota el DTO de entrada y se activa con <code>@Valid</code> en el controlador.</p>
+
+<h3>Dependencia necesaria</h3>
+<p>Se agrega al <code>pom.xml</code> el starter de validación:</p>
+<div class="code"><pre><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre></div>
+
+<h3>Anotaciones de validación más usadas</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Anotación</th><th>Qué valida</th></tr></thead>
+<tbody>
+<tr><td><code>@Valid</code></td><td>Activa la validación del objeto anotado (se pone en el parámetro del controlador)</td></tr>
+<tr><td><code>@NotNull</code></td><td>El campo no puede ser <code>null</code></td></tr>
+<tr><td><code>@NotBlank</code></td><td>Cadena no nula y con al menos un carácter no espacio</td></tr>
+<tr><td><code>@Size(min, max)</code></td><td>Longitud de cadena o tamaño de colección dentro de un rango</td></tr>
+<tr><td><code>@Positive</code></td><td>Número estrictamente mayor que cero</td></tr>
+<tr><td><code>@PositiveOrZero</code></td><td>Número mayor o igual que cero</td></tr>
+</tbody>
+</table></div>
+
+<h3>DTO de entrada anotado</h3>
+<div class="code"><pre><code>package com.freetech.tienda.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
+
+import java.math.BigDecimal;
+
+public record CrearProductoDTO(
+
+        @NotBlank(message = "El nombre es obligatorio")
+        @Size(max = 100, message = "El nombre no puede superar 100 caracteres")
+        String nombre,
+
+        @Positive(message = "El precio debe ser mayor que cero")
+        BigDecimal precio,
+
+        @PositiveOrZero(message = "El stock no puede ser negativo")
+        Integer stock
+) {}</code></pre></div>
+
+<h3>Activar la validación en el controlador</h3>
+<div class="code"><pre><code>import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/productos")
+public class ProductoController {
+
+    private final ProductoService productoService;
+
+    public ProductoController(ProductoService productoService) {
+        this.productoService = productoService;
+    }
+
+    // @Valid dispara la validación del DTO; si falla, Spring lanza
+    // MethodArgumentNotValidException ANTES de entrar al método.
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductoDTO crear(@Valid @RequestBody CrearProductoDTO dto) {
+        return productoService.crear(dto);
+    }
+}</code></pre></div>
+<div class="note"><strong>Importante:</strong> sin <code>@Valid</code> las anotaciones del DTO se ignoran. La validación falla temprano, antes de ejecutar la lógica del método.</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  4. MANEJO DE EXCEPCIONES                                    -->
+<!-- ============================================================ -->
+<section class="card" id="excepciones">
+<div class="shead"><h2>Manejo de excepciones</h2></div>
+<div class="body">
+<!-- TODO: revisar con el profesor si se cubre @ResponseStatus en la excepción además de @ControllerAdvice -->
+<p>Cuando algo sale mal (un producto no existe, un dato es inválido), la API debe responder con un <strong>código HTTP correcto y un mensaje claro</strong>, no con un error 500 genérico. En Spring esto se centraliza con <code>@ControllerAdvice</code> y <code>@ExceptionHandler</code>.</p>
+
+<h3>Excepción de dominio</h3>
+<p>Primero definimos una excepción propia que el servicio lanza cuando no encuentra un producto:</p>
+<div class="code"><pre><code>package com.freetech.tienda.exception;
+
+public class ProductoNoEncontradoException extends RuntimeException {
+    public ProductoNoEncontradoException(Long id) {
+        super("No existe el producto con id " + id);
+    }
+}</code></pre></div>
+
+<p>El servicio la lanza al buscar un producto inexistente:</p>
+<div class="code"><pre><code>public ProductoDTO obtenerPorId(Long id) {
+    Producto p = productoRepository.findById(id)
+            .orElseThrow(() -&gt; new ProductoNoEncontradoException(id));
+    return toDTO(p);
+}</code></pre></div>
+
+<h3>Manejador global con @ControllerAdvice</h3>
+<p>Una sola clase captura las excepciones de toda la aplicación y las convierte en respuestas HTTP:</p>
+<div class="code"><pre><code>package com.freetech.tienda.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.Instant;
+import java.util.stream.Collectors;
+
+@RestControllerAdvice
+public class ManejadorGlobalDeErrores {
+
+    // 404 — recurso no encontrado
+    @ExceptionHandler(ProductoNoEncontradoException.class)
+    public ResponseEntity&lt;ApiError&gt; noEncontrado(ProductoNoEncontradoException ex) {
+        ApiError error = new ApiError(Instant.now(), 404, "Not Found", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    // 400 — validación fallida (@Valid)
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ApiError&gt; validacion(MethodArgumentNotValidException ex) {
+        String detalle = ex.getBindingResult().getFieldErrors().stream()
+                .map(e -&gt; e.getField() + ": " + e.getDefaultMessage())
+                .collect(Collectors.joining("; "));
+        ApiError error = new ApiError(Instant.now(), 400, "Bad Request", detalle);
+        return ResponseEntity.badRequest().body(error);
+    }
+}</code></pre></div>
+<div class="note"><strong>@RestControllerAdvice</strong> combina <code>@ControllerAdvice</code> + <code>@ResponseBody</code>: aplica a todos los controladores y serializa la respuesta a JSON.</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  5. RESPUESTAS DE ERROR ESTANDARIZADAS                       -->
+<!-- ============================================================ -->
+<section class="card" id="respuestas-error">
+<div class="shead"><h2>Respuestas de error estandarizadas</h2></div>
+<div class="body">
+<!-- TODO: revisar con el profesor el formato final del cuerpo de error (campos y nombres) -->
+<p>Para que el cliente siempre reciba los errores con la misma forma, definimos un DTO de error único: <code>ApiError</code>. Así cualquier error de la API tiene la misma estructura JSON, fácil de consumir desde el frontend.</p>
+
+<h3>DTO de error</h3>
+<div class="code"><pre><code>package com.freetech.tienda.exception;
+
+import java.time.Instant;
+
+public record ApiError(
+        Instant timestamp,
+        int status,
+        String error,
+        String mensaje
+) {}</code></pre></div>
+
+<h3>Ejemplo de respuesta 404</h3>
+<div class="code"><pre><code>{
+  "timestamp": "2026-03-10T15:42:11.123Z",
+  "status": 404,
+  "error": "Not Found",
+  "mensaje": "No existe el producto con id 99"
+}</code></pre></div>
+
+<h3>Códigos de error en esta API</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th>Código</th><th>Nombre</th><th>Cuándo se devuelve</th></tr></thead>
+<tbody>
+<tr><td><code>400 Bad Request</code></td><td>Petición inválida</td><td>Falla una validación de <code>@Valid</code> en el body</td></tr>
+<tr><td><code>404 Not Found</code></td><td>No encontrado</td><td>Se pide un producto con un <code>id</code> inexistente</td></tr>
+<tr><td><code>409 Conflict</code></td><td>Conflicto</td><td>Se intenta crear algo que rompe una regla (p. ej. nombre duplicado)</td></tr>
+<tr><td><code>500 Internal Server Error</code></td><td>Error del servidor</td><td>Excepción no controlada (lo que buscamos evitar con el manejador global)</td></tr>
+</tbody>
+</table></div>
+<div class="note"><strong>Meta:</strong> que ningún error llegue al cliente como un 500 genérico. Cada excepción esperada tiene su código y su mensaje claro.</div>
+</div>
+</section>
+
+<!-- ============================================================ -->
+<!--  6. IA COMO ASISTENTE DEL CURSO                             -->
+<!-- ============================================================ -->
+<section class="card ia" id="ia">
+<div class="shead">
+  <h2>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:8px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    IA como asistente del curso
+  </h2>
+</div>
+<div class="body">
+<p>Seguimos usando <strong>Claude</strong> (de Anthropic) como asistente de programación. En esta clase lo aprovechamos para generar DTOs, anotaciones de validación y manejadores de excepciones a partir de un buen prompt.</p>
+
+<h3>Prompt de ejemplo: generar un DTO validado</h3>
+<!-- TODO: prompt final del profesor (Parte B) — se afina en clase -->
+<p>Aplica la estructura de prompt vista en la primera clase (rol, objetivo, restricciones, formato). Un ejemplo para este tema:</p>
+<div class="code"><pre><code>Eres un asistente de programación Java especializado en Spring Boot 3.
+
+Objetivo: genera un record CrearProductoDTO en el paquete
+com.freetech.tienda.dto con los campos nombre (String), precio
+(BigDecimal) y stock (Integer), con validaciones de Bean Validation.
+
+Restricciones:
+- nombre: obligatorio y máximo 100 caracteres.
+- precio: mayor que cero.
+- stock: mayor o igual que cero.
+- Usa Java 21 y jakarta.validation. No incluyas el id.
+
+Formato de salida: solo el código Java del record, sin explicación.</code></pre></div>
+<div class="note"><strong>Recuerda:</strong> el prompt completo del curso se construye en clase con el profesor. Lo anterior es una guía de estructura.</div>
+
+<h3>Reglas de uso de IA para el curso</h3>
+<!-- TODO: reglas definitivas del profesor (Parte B) — estas son de ejemplo -->
+<p>Aplican las mismas reglas de la primera clase para cualquier herramienta de IA (Claude, ChatGPT, Copilot, etc.). El profesor las confirmará o ajustará:</p>
+<ol>
+<li>Declara explícitamente qué partes del código fueron generadas o modificadas con ayuda de IA.</li>
+<li>Debes entender y poder explicar todo el código que entregas, sin importar cómo se generó.</li>
+<li>No pegues credenciales, tokens ni datos de clientes en ningún chat de IA.</li>
+<li>No uses IA en exámenes ni evaluaciones individuales, salvo que el enunciado lo permita.</li>
+<li>Si el código generado no funciona, depúralo tú primero: se aprende más del error que del código correcto.</li>
+</ol>
+</div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>Segunda clase de Spring Boot · FreeTech Community</span><b>Profe JuanFe</b></div></footer>
+
+<script>
+{
+for(const t of document.querySelectorAll('table.stack')){const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);for(const tr of t.querySelectorAll('tbody tr'))[...tr.children].forEach((td,i)=>{if(!td.dataset.l)td.dataset.l=h[i]||''})}
+for(const box of document.querySelectorAll('.code')){
+const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copiar';
+b.addEventListener('click',async()=>{const txt=box.querySelector('code').textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Copiado';b.classList.add('ok')}catch(e){const r=document.createRange();r.selectNodeContents(box.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado'}setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600)});
+box.appendChild(b)}
+const printBtn=document.getElementById('print-btn');
+if(printBtn){printBtn.addEventListener('click',()=>{if(typeof window.print==='function')window.print()})}
+}
+</script>
+</body>
+</html>

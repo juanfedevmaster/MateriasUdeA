@@ -22,4 +22,12 @@ export default [
     subtitle: 'Arquitectura, Spring Initializr, inyección de dependencias, controladores REST y uso de IA',
     available: true,
   },
+  {
+    week: 1,
+    slug: 'segunda-clase-spring-boot',
+    url: 'segunda-clase-spring-boot/index.html',
+    title: 'Segunda clase de Spring Boot',
+    subtitle: 'DTOs, mapeo entidad↔DTO, Bean Validation y manejo de excepciones',
+    available: true,
+  },
 ]
